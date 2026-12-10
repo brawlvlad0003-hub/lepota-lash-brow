@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Лепота — наращивание ресниц и брови в Марьино</title>
+  <meta name="description" content="Студия Лепота (Lash & Brow) в Марьино: LED и классическое наращивание ресниц 1D–4D, ламинирование, оформление бровей. Москва, Люблинская ул., 169, корп. 2, ТРЦ «МариЭль»." />
+  <meta name="theme-color" content="#7C2D12" />
+  <meta name="color-scheme" content="light" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap&subset=cyrillic" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Лепота",
+    "alternateName": "Лепота Project",
+    "description": "Студия наращивания ресниц и оформления бровей (Lash & Brow) в Марьино",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Люблинская улица, 169, корп. 2",
+      "addressLocality": "Москва",
+      "addressCountry": "RU"
+    }
+  }
+  </script>
+
+  <style>
+    /* ============ Токены ============ */
+    :root {
+      --flame: #C2410C;        /* основной огненно-оранжевый (белый текст: 5.2:1) */
+      --flame-dark: #9A3412;   /* hover, ссылки, фокус */
+      --ember: #431407;        /* глубокий тёмный янтарь для фонов и текста на амбере */
+      --ember-2: #7C2D12;      /* терракотовый для акцентов и градиентов */
+      --amber: #FBBF24;        /* янтарь: кнопки на тёмном, солнце */
+      --peach: #FFEDD5;        /* персиковый фон секций */
+      --cream: #FFF8F1;        /* основной фон */
+      --line: #F1D3BC;         /* рамки */
+      --ink: #2A1208;          /* основной текст */
+      --muted: #7A4A33;        /* вторичный текст (6.7:1 на cream) */
+      --focus: #9A3412;
+      --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+      --body: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --header-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    @supports (overflow: clip) { body { overflow-x: clip; } }
+    body.lock { overflow: hidden; }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--flame-dark); }
+    h1, h2, h3, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    button { font: inherit; color: inherit; }
+
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .on-dark { --focus: var(--amber); }
+
+    .wrap { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--ember); color: #fff; padding: 12px 16px; border-radius: 10px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ============ Кнопки ============ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px;
+      border: 2px solid transparent; border-radius: 999px;
+      font-weight: 600; font-size: 16px; line-height: 1.1; text-decoration: none; text-align: center;
+      cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--flame); color: #fff; }
+    .btn-primary:hover { background: var(--flame-dark); }
+    .btn-amber { background: var(--amber); color: var(--ember); }
+    .btn-amber:hover { background: #FCD34D; }
+    .btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+    .btn-ghost-dark { background: transparent; color: var(--ember-2); border-color: var(--ember-2); }
+    .btn-ghost-dark:hover { background: var(--peach); }
+    .btn-block { width: 100%; }
+
+    /* ============ Шапка ============ */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 248, 241, .94);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 48px; }
+    .brand-logo {
+      position: relative; width: 40px; height: 40px; border-radius: 12px; overflow: hidden; flex: none;
+      background: var(--flame); color: #fff; display: grid; place-items: center;
+      font-family: var(--display); font-weight: 600; font-size: 18px;
+    }
+    .brand-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; }
+    .brand-name { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav { display: none; }
+    .header-cta { display: none; }
+
+    @media (min-width: 768px) {
+      .nav { display: flex; gap: 6px; }
+      .nav a { padding: 10px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+      .nav a:hover { background: var(--peach); color: var(--ink); }
+      .header-cta { display: inline-flex; min-height: 44px; padding-inline: 20px; font-size: 15px; }
+    }
+
+    /* ============ Hero ============ */
+    .hero {
+      background: linear-gradient(165deg, var(--ember) 0%, var(--ember-2) 52%, var(--flame) 100%);
+      color: #FFF4E8;
+      padding: 24px 0 40px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; gap: 28px; }
+    .hero-sun { width: 190px; height: auto; margin-bottom: 4px; }
+    .hero-sun .sun { fill: var(--amber); }
+    .hero-sun .lid { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; fill: none; }
+    .hero-sun .lash { stroke: var(--amber); stroke-width: 3.2; stroke-linecap: round; fill: none; stroke-dasharray: 1; animation: draw .9s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 45ms + .15s); }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+
+    .hero h1 { font-family: var(--display); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+    .hero h1 .brand-word { display: block; font-size: clamp(3rem, 15vw, 5.6rem); color: #fff; }
+    .hero h1 .tagline { display: block; margin-top: 10px; font-family: var(--body); font-weight: 500; font-size: clamp(1.2rem, 5vw, 1.7rem); line-height: 1.25; letter-spacing: 0; color: #FFE4CC; }
+    .hero-lead { margin-top: 16px; max-width: 34ch; font-size: 17px; color: #FFEBD9; }
+    .hero-actions { margin-top: 24px; display: grid; gap: 10px; }
+    .hero-address {
+      margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+      font-size: 15px; color: #FFEBD9;
+    }
+    .link-btn {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+      background: none; border: 0; cursor: pointer; font-weight: 600; color: inherit;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .hero-photo { display: none; }
+
+    @media (min-width: 480px) { .hero-actions { grid-template-columns: auto auto; justify-content: start; } }
+    @media (min-width: 900px) {
+      .hero { padding: 56px 0 72px; }
+      .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; }
+      .hero-sun { width: 230px; margin-bottom: 12px; }
+      .hero-photo {
+        display: block; min-height: 520px;
+        border-radius: 999px 999px 28px 28px;
+        background: #7C2D12 url('image_935040.jpg') center / cover no-repeat;
+        border: 6px solid rgba(251, 191, 36, .85);
+      }
+    }
+
+    /* ============ Секции ============ */
+    .section { padding: 48px 0; }
+    .section-alt { background: var(--peach); }
+    .section-head { margin-bottom: 24px; max-width: 46ch; }
+    .section h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 5.4vw, 2.1rem); line-height: 1.18; letter-spacing: -.01em; color: var(--ember); }
+    .section-head p { margin-top: 10px; color: var(--muted); }
+    @media (min-width: 768px) { .section { padding: 80px 0; } .section-head { margin-bottom: 36px; } }
+
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; }
+
+    /* ============ Чипы (radio) ============ */
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .chip { position: relative; display: block; }
+    .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .chip span {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 48px; padding: 6px 12px; border: 2px solid var(--line); border-radius: 16px;
+      background: #fff; font-weight: 500; transition: background-color .2s, border-color .2s, color .2s;
+    }
+    .chip input:checked + span { background: var(--ember-2); border-color: var(--ember-2); color: #fff; }
+    .chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+    @media (min-width: 640px) { .chips.chips-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    /* ============ Подбор эффекта ============ */
+    .picker { display: grid; gap: 20px; padding: 20px; }
+    .picker-controls { display: grid; gap: 18px; align-content: start; }
+    .picker-result { background: var(--ember); color: #FFEBD9; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .picker-result h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #fff; line-height: 1.25; }
+    .picker-lines { display: grid; gap: 6px; }
+    .picker-lines li { display: flex; justify-content: space-between; gap: 16px; }
+    .picker-lines li span:last-child { white-space: nowrap; }
+    .picker-total { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 235, 217, .3); font-weight: 600; font-size: 18px; color: #fff; }
+    .picker-note { font-size: 14px; color: #FFD9B8; }
+    @media (min-width: 860px) { .picker { grid-template-columns: 1fr 1fr; padding: 32px; gap: 32px; } .chips.chips-4 { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ============ Аккордеон ============ */
+    .acc-panel {
+      display: grid; grid-template-rows: 0fr; visibility: hidden;
+      transition: grid-template-rows .3s ease, visibility 0s linear .3s;
+    }
+    .acc.is-open > .acc-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+    .acc-inner { overflow: hidden; min-height: 0; }
+    .acc-h { margin: 0; font: inherit; }
+    .acc-btn {
+      width: 100%; min-height: 56px; padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+      background: none; border: 0; cursor: pointer; text-align: left; border-radius: 16px;
+    }
+    .acc-title { flex: 1; font-weight: 600; line-height: 1.3; }
+    .acc-meta { color: var(--flame-dark); font-weight: 600; white-space: nowrap; font-size: 15px; }
+    .acc-chev { flex: none; width: 10px; height: 10px; margin: 0 4px 3px 2px; border-right: 2.5px solid var(--flame-dark); border-bottom: 2.5px solid var(--flame-dark); transform: rotate(45deg); transition: transform .25s ease; }
+    .acc.is-open > .acc-h > .acc-btn .acc-chev, .acc.is-open > .acc-btn .acc-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+
+    /* Главный переключатель прайса */
+    .price-toggle { background: var(--flame); color: #fff; border-radius: 22px; min-height: 72px; padding: 14px 20px; }
+    .price-toggle:hover { background: var(--flame-dark); }
+    .price-toggle .acc-title { font-size: 1.1rem; }
+    .price-toggle .acc-sub { display: block; font-weight: 400; font-size: 14px; color: #FFE4CC; margin-top: 2px; }
+    .price-toggle .acc-chev { border-color: #fff; }
+    .price-toggle:focus-visible { outline-color: var(--ember); }
+
+    .price-groups { display: grid; gap: 10px; padding-top: 12px; }
+    .price-groups .acc { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+    .rows { padding: 0 8px 10px 16px; }
+    .rows li { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 8px 10px; min-height: 52px; padding: 4px 0; border-top: 1px solid var(--line); }
+    .row-name { line-height: 1.3; }
+    .row-price { font-weight: 600; white-space: nowrap; }
+    .row-add {
+      width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+      border-radius: 50%; background: var(--peach); border: 0; color: var(--flame-dark);
+      transition: background-color .2s, color .2s;
+    }
+    .row-add:hover { background: var(--flame); color: #fff; }
+    .row-add svg { width: 18px; height: 18px; }
+    .price-hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+    /* ============ Галерея ============ */
+    .gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 0 16px 10px; scroll-padding-inline: 16px; -webkit-overflow-scrolling: touch; }
+    .g-item {
+      position: relative; flex: 0 0 76%; max-width: 320px; aspect-ratio: 4 / 5; scroll-snap-align: start;
+      border: 0; padding: 0; border-radius: 22px; overflow: hidden; cursor: pointer;
+      background: linear-gradient(160deg, var(--peach), #FDBA74);
+    }
+    .g-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .g-item::after { content: ""; position: absolute; inset: auto 0 0 0; height: 50%; background: linear-gradient(to top, rgba(42, 18, 8, .78), transparent); pointer-events: none; }
+    .g-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; color: #fff; font-weight: 600; text-align: left; }
+    @media (min-width: 768px) {
+      .gallery { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 0; gap: 16px; }
+      .g-item { flex: none; max-width: none; }
+      .g-item:first-child { grid-column: span 2; aspect-ratio: auto; }
+    }
+
+    /* ============ Отзывы ============ */
+    .reviews { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 2px 16px 12px; scroll-padding-inline: 16px; }
+    .reviews:focus-visible { outline-offset: -3px; }
+    .review { flex: 0 0 86%; max-width: 380px; scroll-snap-align: start; padding: 20px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+    .stars { color: var(--flame); letter-spacing: 2px; font-size: 18px; }
+    .review p { font-size: 16px; line-height: 1.6; }
+    .review-who { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--peach); color: var(--ember-2); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+    .review-name { font-weight: 600; line-height: 1.2; }
+    .review-lvl { font-size: 13px; color: var(--muted); }
+    .source-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
+    @media (min-width: 768px) {
+      .reviews { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 0; }
+      .review { max-width: none; }
+    }
+
+    /* ============ FAQ ============ */
+    .faq { border-top: 1px solid var(--line); }
+    .faq .acc { border-bottom: 1px solid var(--line); }
+    .faq .acc-btn { border-radius: 0; padding-inline: 4px; }
+    .faq-body { padding: 0 4px 18px; color: var(--muted); max-width: 62ch; }
+    .faq-body ul { list-style: disc; padding-left: 20px; margin-top: 8px; display: grid; gap: 4px; }
+
+    /* ============ Контакты ============ */
+    .contacts-grid { display: grid; gap: 16px; }
+    .contact-card { padding: 22px; display: grid; gap: 14px; align-content: start; }
+    .contact-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: var(--ember); }
+    .address { font-size: 18px; font-weight: 500; line-height: 1.4; }
+    .contact-actions { display: grid; gap: 10px; }
+    .access { display: grid; gap: 8px; }
+    .access li { display: flex; align-items: flex-start; gap: 10px; }
+    .ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; margin-top: 1px; }
+    .yes .ic { background: var(--peach); color: var(--ember-2); }
+    .no .ic { background: var(--ember); color: #fff; }
+    .entrance { position: relative; border-radius: 22px; overflow: hidden; min-height: 240px; background: linear-gradient(160deg, var(--peach), #FDBA74); border: 0; padding: 0; cursor: pointer; width: 100%; }
+    .entrance img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .entrance::after { content: ""; position: absolute; inset: auto 0 0 0; height: 50%; background: linear-gradient(to top, rgba(42, 18, 8, .78), transparent); }
+    .entrance .g-cap { z-index: 1; }
+    @media (min-width: 860px) { .contacts-grid { grid-template-columns: 1fr 1fr; } .entrance { grid-column: 1 / -1; min-height: 320px; } }
+
+    .cta-band { margin-top: 16px; background: var(--ember); color: #FFEBD9; border-radius: 22px; padding: 24px; display: grid; gap: 14px; }
+    .cta-band h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: #fff; }
+    @media (min-width: 768px) { .cta-band { grid-template-columns: 1fr auto; align-items: center; padding: 28px 32px; } }
+
+    /* ============ Подвал ============ */
+    .site-footer { padding: 28px 0 36px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+    .site-footer .wrap { display: grid; gap: 6px; }
+
+    /* ============ Нижняя панель (мобильная) и «Наверх» ============ */
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 248, 241, .97); border-top: 1px solid var(--line);
+    }
+    .dock .btn { flex: 1; }
+    .dock .btn-primary { flex: 1.6; }
+    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .to-top {
+      position: fixed; right: 14px; bottom: calc(90px + env(safe-area-inset-bottom)); z-index: 39;
+      width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+      background: var(--ember); color: #fff; display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(67, 20, 7, .3);
+      opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility 0s .2s;
+    }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s, visibility 0s; }
+    .to-top svg { width: 20px; height: 20px; }
+    @media (min-width: 768px) {
+      .dock { display: none; }
+      body { padding-bottom: 0; }
+      .to-top { bottom: 24px; right: 24px; }
+    }
+
+    /* ============ Диалоги ============ */
+    dialog { border: 0; padding: 0; color: var(--ink); }
+    dialog::backdrop { background: rgba(67, 20, 7, .62); }
+    .sheet { width: 100%; max-width: 34rem; max-height: 92dvh; margin: auto auto 0; background: var(--cream); border-radius: 24px 24px 0 0; overflow: auto; overscroll-behavior: contain; }
+    .sheet[open] { animation: sheet-in .28s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes sheet-in { from { transform: translateY(32px); opacity: 0; } }
+    .sheet-in { display: block; width: 100%; }
+    .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 12px 20px; background: var(--cream); border-bottom: 1px solid var(--line); }
+    .sheet-head h2 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.2; color: var(--ember); }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; flex: none; }
+    .icon-btn:hover { background: var(--peach); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .form { display: grid; gap: 16px; padding: 18px 20px calc(22px + env(safe-area-inset-bottom)); }
+    .field { display: grid; gap: 6px; }
+    .field label, .field .lbl { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .input {
+      width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px; color: var(--ink);
+      background: #fff; border: 2px solid var(--line); border-radius: 14px;
+    }
+    textarea.input { min-height: 76px; resize: vertical; }
+    .input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--flame); }
+    .input:user-invalid { border-color: #B91C1C; }
+    .two { display: grid; gap: 16px; }
+    .result { padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+    .result h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--ember); }
+    .result-text { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 15px; line-height: 1.55; }
+    .result-actions { display: grid; gap: 10px; }
+    @media (min-width: 640px) {
+      .sheet { margin: auto; border-radius: 24px; }
+      .two { grid-template-columns: 1fr 1fr; }
+    }
+
+    .lb { width: min(96vw, 900px); max-height: 94dvh; margin: auto; background: #1d0b04; border-radius: 22px; overflow: hidden; }
+    .lb-in { position: relative; display: block; }
+    .lb img { width: 100%; max-height: 78dvh; object-fit: contain; background: #1d0b04; }
+    .lb-cap { padding: 14px 20px; color: #FFEBD9; background: var(--ember); }
+    .lb .icon-btn { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255, 255, 255, .92); }
+
+    /* ============ Тост ============ */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 200;
+      transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+      background: var(--ember); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 500; font-size: 15px; max-width: calc(100vw - 32px); text-align: center;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 768px) { .toast { bottom: 28px; } }
+
+    .noscript { padding: 14px 16px; background: var(--peach); text-align: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <noscript><div class="noscript">Для прайс-листа и онлайн-записи нужен JavaScript. Студия «Лепота»: Москва, Люблинская улица, 169, корп. 2 (ТРЦ «МариЭль»).</div></noscript>
+
+  <!-- ===== Шапка ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Лепота — на главную">
+        <span class="brand-logo" aria-hidden="true">Л<img src="image_934fbf.jpg" alt="" width="40" height="40" /></span>
+        <span>
+          <span class="brand-name" style="display:block">Лепота</span>
+          <span class="brand-sub">Lash &amp; Brow, Марьино</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#price" data-open-price>Прайс</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button type="button" class="btn btn-primary header-cta" data-book>Записаться</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Первый экран ===== -->
+    <section class="hero on-dark" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <svg class="hero-sun" viewBox="0 0 320 170" aria-hidden="true" focusable="false">
+            <path class="sun" d="M112 150a48 48 0 0 1 96 0z" />
+            <g id="lashes"></g>
+            <path class="lid" d="M40 150h240" />
+          </svg>
+
+          <h1 id="hero-title">
+            <span class="brand-word">Лепота</span>
+            <span class="tagline">Ресницы и брови в Марьино</span>
+          </h1>
+          <p class="hero-lead">LED и классическое наращивание, ламинирование, оформление бровей. Мастер — Аксиния.</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-amber" data-book>Записаться</button>
+            <a class="btn btn-ghost" href="#price" data-open-price>Смотреть прайс</a>
+          </div>
+
+          <div class="hero-address">
+            <span>Люблинская ул., 169, корп. 2, ТРЦ «МариЭль»</span>
+            <button type="button" class="link-btn" data-copy-address>Скопировать адрес</button>
+          </div>
+        </div>
+        <div class="hero-photo" role="img" aria-label="Пример работы студии: наращенные ресницы и оформленные брови"></div>
+      </div>
+    </section>
+
+    <!-- ===== Подбор эффекта ===== -->
+    <section class="section" id="effect" aria-labelledby="effect-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="effect-title">Подберите эффект за 10 секунд</h2>
+          <p>Выберите желаемый взгляд и технологию — покажем подходящую услугу и примерную цену.</p>
+        </div>
+        <div class="card picker">
+          <div class="picker-controls">
+            <fieldset>
+              <legend>Какой взгляд хотите</legend>
+              <div class="chips chips-4" id="effect-chips"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Технология</legend>
+              <div class="chips" id="tech-chips"></div>
+            </fieldset>
+          </div>
+          <div class="picker-result" id="picker-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Прайс-лист ===== -->
+    <section class="section section-alt" id="price" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="price-title">Прайс-лист</h2>
+          <p>Цены в рублях. Нажмите «+» рядом с услугой — она сразу попадёт в запись.</p>
+        </div>
+
+        <div class="acc" id="price-acc">
+          <button type="button" class="acc-btn price-toggle" aria-expanded="false" aria-controls="price-panel" data-label-closed="Показать прайс-лист" data-label-open="Скрыть прайс-лист">
+            <span class="acc-title">
+              <span class="acc-label">Показать прайс-лист</span>
+              <span class="acc-sub">5 разделов, цены от 300 ₽</span>
+            </span>
+            <span class="acc-chev" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel" id="price-panel" role="region" aria-label="Прайс-лист" inert>
+            <div class="acc-inner">
+              <div class="price-groups" id="price-groups"></div>
+              <p class="price-hint">Объём, изгиб и оттенок ресниц мастер обсудит с вами на консультации перед началом работы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Работы и студия ===== -->
+    <section class="section" id="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="works-title">Работы и студия</h2>
+          <p>Примеры работ, процесс и зона отдыха. Нажмите на фото, чтобы рассмотреть крупнее.</p>
+        </div>
+        <div class="gallery" role="list">
+          <button type="button" class="g-item" role="listitem" data-lightbox data-cap="Наращивание ресниц и оформление бровей">
+            <img src="image_935040.jpg" alt="Результат наращивания ресниц и оформления бровей в студии «Лепота»" loading="lazy" width="600" height="750" />
+            <span class="g-cap">Наращивание и брови</span>
+          </button>
+          <button type="button" class="g-item" role="listitem" data-lightbox data-cap="Объёмное наращивание ресниц">
+            <img src="image_93505c.jpg" alt="Работа студии: объёмное наращивание ресниц" loading="lazy" width="600" height="750" />
+            <span class="g-cap">Объёмное наращивание</span>
+          </button>
+          <button type="button" class="g-item" role="listitem" data-lightbox data-cap="Естественный изгиб ресниц">
+            <img src="image_93507b.jpg" alt="Работа студии: ресницы с естественным изгибом" loading="lazy" width="600" height="750" />
+            <span class="g-cap">Естественный изгиб</span>
+          </button>
+          <button type="button" class="g-item" role="listitem" data-lightbox data-cap="Мастер работает с клиенткой">
+            <img src="image_93a279.jpg" alt="Мастер студии работает с клиенткой" loading="lazy" width="600" height="750" />
+            <span class="g-cap">Работа мастера</span>
+          </button>
+          <button type="button" class="g-item" role="listitem" data-lightbox data-cap="Зона отдыха в студии">
+            <img src="image_93a317.jpg" alt="Зона отдыха в студии «Лепота»" loading="lazy" width="600" height="750" />
+            <span class="g-cap">Зона отдыха</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section class="section section-alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reviews-title">Отзывы клиентов</h2>
+        </div>
+        <div class="reviews" tabindex="0" role="region" aria-label="Отзывы клиентов, прокручивайте вбок">
+          <article class="card review">
+            <div>
+              <div class="review-top">
+                <span class="stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
+                <time>8 сентября</time>
+              </div>
+              <p style="margin-top:14px">«Никакого негатива, только восторг! Студия чистая, уютная, мастер профи высшего уровня. Ресницы сделала аккуратно, с учётом формы глаз, выбрали идеальный объём. Носятся отлично!»</p>
+            </div>
+            <div class="review-who">
+              <span class="avatar" aria-hidden="true">КК</span>
+              <div><div class="review-name">Кристина Кравченко</div><div class="review-lvl">Знаток города 2 уровня</div></div>
+            </div>
+          </article>
+
+          <article class="card review">
+            <div>
+              <div class="review-top">
+                <span class="stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
+                <time>5 июля</time>
+              </div>
+              <p style="margin-top:14px">«Сегодня была в студии у девочек на наращивание ресниц и ламинировании бровей. Результатом очень довольна. Мастер сделала все быстро и аккуратно и без дискомфорта. Обязательно приду снова.»</p>
+            </div>
+            <div class="review-who">
+              <span class="avatar" aria-hidden="true">K7</span>
+              <div><div class="review-name">Kejt777</div><div class="review-lvl">Знаток города 4 уровня</div></div>
+            </div>
+          </article>
+
+          <article class="card review">
+            <div>
+              <div class="review-top">
+                <span class="stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</span>
+                <time>26 августа</time>
+              </div>
+              <p style="margin-top:14px">«Процедура прошла комфортно: кушетка удобная, мастер работает аккуратно и быстро. Отдельное спасибо за стерильность и чистоту в кабинете. Через две недели носки — ни одна ресничка не отпала, держатся отлично. Обязательно вернусь и всем советую Аксинию и студию! Очень довольна, спасибо!»</p>
+            </div>
+            <div class="review-who">
+              <span class="avatar" aria-hidden="true">АП</span>
+              <div><div class="review-name">Анастасия Потапова</div><div class="review-lvl">Знаток города 3 уровня</div></div>
+            </div>
+          </article>
+        </div>
+        <p class="source-note">Отзывы с Яндекс Карт.</p>
+      </div>
+    </section>
+
+    <!-- ===== Вопросы ===== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Частые вопросы</h2>
+        </div>
+        <div class="faq">
+          <div class="acc">
+            <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq-1"><span class="acc-title">LED или классика — что выбрать?</span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-1" inert><div class="acc-inner"><p class="faq-body">В студии два формата: LED-наращивание (от 3 000 ₽) и классическое наращивание с объёмами 1D–4D (2 800 ₽). Объём можно выбрать в любом из них. Не уверены — воспользуйтесь подбором эффекта выше, а точный вариант мастер уточнит на консультации.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq-2"><span class="acc-title">Что такое изгиб M, изгиб L и коричневые ресницы?</span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-2" inert><div class="acc-inner"><p class="faq-body">Это дополнительные опции к наращиванию: изгиб M, изгиб L и коричневые ресницы. Каждая стоит 300 ₽. Какой изгиб или оттенок подойдёт вам, подскажет мастер с учётом формы глаз.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq-3"><span class="acc-title">Как ухаживать за ресницами, чтобы носились дольше?</span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-3" inert><div class="acc-inner">
+              <div class="faq-body">Общие правила, а персональные рекомендации даст мастер после процедуры:
+                <ul>
+                  <li>не тереть глаза и не спать лицом в подушку;</li>
+                  <li>аккуратно расчёсывать ресницы чистой щёточкой;</li>
+                  <li>для снятия макияжа выбирать средства без масла;</li>
+                  <li>приходить на коррекцию вовремя, не откладывая.</li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq-4"><span class="acc-title">Как найти студию и что с доступностью?</span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-4" inert><div class="acc-inner"><p class="faq-body">Мы в Марьино: Москва, Люблинская улица, 169, корп. 2, ТРЦ «МариЭль». В ТРЦ есть лифт, автоматическая дверь, парковка и туалет для людей с инвалидностью. Помещение студии доступно на инвалидной коляске, вход в ТРЦ — недоступен.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section class="section section-alt" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contacts-title">Как нас найти</h2>
+        </div>
+        <div class="contacts-grid">
+          <div class="card contact-card">
+            <h3>Адрес</h3>
+            <p class="address">Москва, Люблинская улица, 169, корп. 2<br />ТРЦ «МариЭль», Марьино</p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary" data-copy-address>Скопировать адрес</button>
+              <a class="btn btn-ghost-dark" id="map-link" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9B%D1%8E%D0%B1%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20169%20%D0%BA2" target="_blank" rel="noopener">Открыть на карте</a>
+            </div>
+          </div>
+
+          <div class="card contact-card">
+            <h3>Удобства и доступность в ТРЦ «МариЭль»</h3>
+            <ul class="access">
+              <li class="yes"><span class="ic" aria-hidden="true">✓</span><span>Лифт</span></li>
+              <li class="yes"><span class="ic" aria-hidden="true">✓</span><span>Автоматическая дверь</span></li>
+              <li class="yes"><span class="ic" aria-hidden="true">✓</span><span>Парковка для людей с инвалидностью</span></li>
+              <li class="yes"><span class="ic" aria-hidden="true">✓</span><span>Туалет для людей с инвалидностью</span></li>
+              <li class="yes"><span class="ic" aria-hidden="true">✓</span><span>Помещение доступно на инвалидной коляске</span></li>
+              <li class="no"><span class="ic" aria-hidden="true">✕</span><span>Вход недоступен на инвалидной коляске</span></li>
+            </ul>
+          </div>
+
+          <button type="button" class="entrance" data-lightbox data-cap="Вход в ТРЦ «МариЭль», Люблинская улица, 169, корп. 2">
+            <img src="image_93a657.jpg" alt="Вход в ТРЦ «МариЭль», где находится студия «Лепота»" loading="lazy" width="900" height="500" />
+            <span class="g-cap">Вход в ТРЦ «МариЭль»</span>
+          </button>
+        </div>
+
+        <div class="cta-band on-dark">
+          <h3>Готовы к обновлению?</h3>
+          <button type="button" class="btn btn-amber" data-book>Записаться</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© Студия красоты «Лепота» (Лепота Project), Lash &amp; Brow</div>
+      <div>Москва, Люблинская улица, 169, корп. 2, ТРЦ «МариЭль»</div>
+    </div>
+  </footer>
+
+  <!-- ===== Мобильная нижняя панель ===== -->
+  <div class="dock">
+    <a class="btn btn-ghost-dark" href="#price" data-open-price>Прайс</a>
+    <button type="button" class="btn btn-primary" data-book>Записаться</button>
+  </div>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== Диалог записи ===== -->
+  <dialog class="sheet" id="booking" aria-labelledby="booking-title">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="booking-title">Запись в «Лепоту»</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Закрыть окно записи">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="f-service">Услуга</label>
+          <select class="input" id="f-service" name="service" required></select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-master">Мастер</label>
+            <select class="input" id="f-master" name="master">
+              <option value="Аксиния">Аксиния</option>
+              <option value="Любой свободный мастер">Любой свободный мастер</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">Желаемая дата</label>
+            <input class="input" type="date" id="f-date" name="date" required />
+          </div>
+        </div>
+        <fieldset>
+          <legend class="lbl" style="font-size:14px;color:var(--muted)">Удобное время</legend>
+          <div class="chips chips-4" id="time-chips"></div>
+        </fieldset>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Ваше имя</label>
+            <input class="input" id="f-name" name="name" type="text" required maxlength="60" autocomplete="name" placeholder="Например, Анна" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" required maxlength="24" autocomplete="tel" placeholder="+7 900 000-00-00" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-comment">Пожелания (необязательно)</label>
+          <textarea class="input" id="f-comment" name="comment" maxlength="300" placeholder="Например, хочу эффект «лисий взгляд»"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Сформировать заявку</button>
+      </form>
+
+      <div class="result" id="booking-result" hidden>
+        <h3 id="result-title" tabindex="-1">Заявка готова</h3>
+        <p id="result-lead"></p>
+        <div class="result-text" id="result-text"></div>
+        <div class="result-actions" id="result-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Лайтбокс ===== -->
+  <dialog class="lb" id="lightbox" aria-label="Просмотр фото">
+    <div class="lb-in">
+      <button type="button" class="icon-btn" data-close aria-label="Закрыть фото">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+  </dialog>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ================================================================
+       НАСТРОЙКА: куда уходят заявки.
+       Впишите контакты студии — в окне записи появятся кнопки отправки.
+         phone:    '+79001234567'   (звонок)
+         telegram: 'username'       (без @)
+         whatsapp: '79001234567'    (только цифры)
+       Пока поля пустые, клиент может скопировать готовую заявку.
+       ================================================================ */
+    const CONFIG = { phone: '', telegram: '', whatsapp: '' };
+
+    const ADDRESS = 'Москва, Люблинская улица, 169, корп. 2 (ТРЦ «МариЭль»)';
+
+    /* ============ Данные прайс-листа ============ */
+    const GROUPS = [
+      { id: 'led', title: 'LED-наращивание ресниц', items: [
+        { id: 'led-1d', name: 'LED-наращивание 1D', price: 3000 },
+        { id: 'led-2d', name: 'LED-наращивание 2D', price: 3000 },
+        { id: 'led-3d', name: 'LED-наращивание 3D', price: 3000 },
+        { id: 'led-4d', name: 'LED-наращивание от 4D', price: 4000 }
+      ]},
+      { id: 'classic', title: 'Классическое наращивание, объёмы 1D–4D', items: [
+        { id: 'cl-1d', name: 'Наращивание 1D', price: 2800 },
+        { id: 'cl-2d', name: 'Наращивание 2D', price: 2800 },
+        { id: 'cl-3d', name: 'Наращивание 3D', price: 2800 },
+        { id: 'cl-4d', name: 'Наращивание 4D', price: 2800 }
+      ]},
+      { id: 'extra', title: 'Снятие, коррекция и доп. опции', items: [
+        { id: 'remove', name: 'Снятие без наращивания', price: 500 },
+        { id: 'correct', name: 'Коррекция ресниц', price: 2000 },
+        { id: 'corners', name: 'Уголки', price: 2300 },
+        { id: 'curl-m', name: 'Изгиб M', label: 'Доп. опция: изгиб M', price: 300 },
+        { id: 'brown', name: 'Коричневые ресницы', label: 'Доп. опция: коричневые ресницы', price: 300 },
+        { id: 'curl-l', name: 'Изгиб L', label: 'Доп. опция: изгиб L', price: 300 }
+      ]},
+      { id: 'brows', title: 'Оформление бровей', items: [
+        { id: 'brow-lam', name: 'Ламинирование бровей', price: 2000 },
+        { id: 'brow-full', name: 'Архитектура, коррекция и окрашивание бровей', price: 1500 },
+        { id: 'brow-arch', name: 'Архитектура бровей', price: 1000 }
+      ]},
+      { id: 'lash-lam', title: 'Ламинирование и ботокс ресниц', items: [
+        { id: 'lash-lam', name: 'Ламинирование ресниц', price: 2500 },
+        { id: 'lash-botox', name: 'Ламинирование + ботокс ресниц', price: 2800 }
+      ]}
+    ];
+    const SERVICES = new Map();
+    GROUPS.forEach(g => g.items.forEach(i => SERVICES.set(i.id, i)));
+    const labelOf = s => s.label || s.name;
+
+    /* ============ Утилиты ============ */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+    const pad = n => String(n).padStart(2, '0');
+    const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+    let toastTimer;
+    function toast(text) {
+      const t = $('#toast');
+      t.textContent = text;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (__) { /* нет доступа к буферу */ }
+        ta.remove();
+        return ok;
+      }
+    }
+
+    /* ============ Декор hero: лучики-ресницы ============ */
+    (function drawLashes() {
+      const g = $('#lashes');
+      if (!g) return;
+      const cx = 160, cy = 150, r0 = 58, N = 13;
+      let html = '';
+      for (let i = 0; i < N; i++) {
+        const deg = 200 + (140 * i) / (N - 1);            // от 200° до 340°, 270° — вверх
+        const off = deg - 270;
+        const len = 52 - Math.abs(off) * 0.28;
+        const curl = -Math.sign(off) * 7;                  // кончики загибаются вверх
+        const rad = a => (a * Math.PI) / 180;
+        const bx = cx + r0 * Math.cos(rad(deg)), by = cy + r0 * Math.sin(rad(deg));
+        const mx = cx + (r0 + len * 0.55) * Math.cos(rad(deg)), my = cy + (r0 + len * 0.55) * Math.sin(rad(deg));
+        const tx = cx + (r0 + len) * Math.cos(rad(deg + curl)), ty = cy + (r0 + len) * Math.sin(rad(deg + curl));
+        html += `<path class="lash" pathLength="1" style="--i:${i}" d="M${bx.toFixed(1)} ${by.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`;
+      }
+      g.innerHTML = html;
+    })();
+
+    /* ============ Аккордеоны ============ */
+    function setOpen(acc, open) {
+      const btn = acc.querySelector(':scope > .acc-btn, :scope > .acc-h > .acc-btn');
+      const panel = acc.querySelector(':scope > .acc-panel');
+      if (!btn || !panel) return;
+      acc.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      const label = btn.querySelector('.acc-label');
+      if (label && btn.dataset.labelOpen) label.textContent = open ? btn.dataset.labelOpen : btn.dataset.labelClosed;
+    }
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.acc-btn');
+      if (!btn) return;
+      const acc = btn.closest('.acc');
+      setOpen(acc, !acc.classList.contains('is-open'));
+    });
+
+    /* ============ Прайс ============ */
+    function renderPrice() {
+      const host = $('#price-groups');
+      GROUPS.forEach(g => {
+        const prices = g.items.map(i => i.price);
+        const min = Math.min(...prices), max = Math.max(...prices);
+        const from = (min === max ? '' : 'от ') + fmt(min);
+        const acc = document.createElement('div');
+        acc.className = 'acc';
+        acc.innerHTML = `
+          <h3 class="acc-h"><button type="button" class="acc-btn" id="cat-btn-${g.id}" aria-expanded="false" aria-controls="cat-${g.id}">
+            <span class="acc-title">${g.title}</span><span class="acc-meta">${from}</span><span class="acc-chev" aria-hidden="true"></span>
+          </button></h3>
+          <div class="acc-panel" id="cat-${g.id}" role="region" aria-labelledby="cat-btn-${g.id}" inert>
+            <div class="acc-inner"><ul class="rows">${g.items.map(i => `
+              <li>
+                <span class="row-name">${i.name}</span>
+                <span class="row-price">${fmt(i.price)}</span>
+                <button type="button" class="row-add" data-book data-service="${i.id}" aria-label="Записаться: ${labelOf(i)}, ${fmt(i.price)}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </li>`).join('')}
+            </ul></div>
+          </div>`;
+        host.appendChild(acc);
+      });
+    }
+
+    function openPrice() {
+      setOpen($('#price-acc'), true);
+      $('#price').scrollIntoView({ block: 'start' });
+    }
+
+    /* ============ Подбор эффекта ============ */
+    const EFFECTS = [
+      { id: 'natural', label: 'Естественный', vol: 1, extras: [], text: 'Как свои ресницы, только гуще и ровнее.' },
+      { id: 'fluffy', label: 'Пушистый', vol: 3, extras: [], text: 'Заметный объём и мягкий выразительный взгляд.' },
+      { id: 'fox', label: 'Лисий', vol: 2, extras: ['curl-m'], text: 'Взгляд, вытянутый к вискам.' },
+      { id: 'doll', label: 'Кукольный', vol: 4, extras: ['curl-l'], text: 'Открытый взгляд и максимум густоты.' }
+    ];
+    const TECHS = [
+      { id: 'led', label: 'LED-наращивание' },
+      { id: 'classic', label: 'Классическое' }
+    ];
+    const pick = { effect: 'fluffy', tech: 'led' };
+
+    function chipGroup(host, name, items, selected) {
+      host.innerHTML = items.map(it => `
+        <label class="chip"><input type="radio" name="${name}" value="${it.id}" ${it.id === selected ? 'checked' : ''}><span>${it.label}</span></label>`).join('');
+    }
+
+    function mainServiceId(effect, tech) {
+      if (tech === 'led') return effect.vol >= 4 ? 'led-4d' : `led-${effect.vol}d`;
+      return `cl-${effect.vol}d`;
+    }
+
+    function renderPicker() {
+      const effect = EFFECTS.find(e => e.id === pick.effect);
+      const mainId = mainServiceId(effect, pick.tech);
+      const lines = [SERVICES.get(mainId), ...effect.extras.map(id => SERVICES.get(id))];
+      const total = lines.reduce((s, i) => s + i.price, 0);
+      const techLabel = TECHS.find(t => t.id === pick.tech).label;
+      const host = $('#picker-result');
+      host.innerHTML = `
+        <h3>${effect.label} взгляд: ${techLabel.toLowerCase()}</h3>
+        <p>${effect.text}</p>
+        <ul class="picker-lines">${lines.map(i => `<li><span>${labelOf(i)}</span><span>${fmt(i.price)}</span></li>`).join('')}</ul>
+        <div class="picker-total"><span>Примерно</span><span>${fmt(total)}</span></div>
+        <p class="picker-note">Это подсказка: форму глаз и итоговый объём мастер уточнит на консультации.</p>
+        <button type="button" class="btn btn-amber" id="picker-book">Записаться с этим выбором</button>`;
+      $('#picker-book').addEventListener('click', () => {
+        const extras = effect.extras.map(id => labelOf(SERVICES.get(id)).toLowerCase()).join(', ');
+        openBooking({
+          service: mainId,
+          comment: `Подбор эффекта: «${effect.label}»${extras ? ', ' + extras : ''}`
+        });
+      });
+    }
+
+    function initPicker() {
+      chipGroup($('#effect-chips'), 'effect', EFFECTS, pick.effect);
+      chipGroup($('#tech-chips'), 'tech', TECHS, pick.tech);
+      $('#effect-chips').addEventListener('change', e => { pick.effect = e.target.value; renderPicker(); });
+      $('#tech-chips').addEventListener('change', e => { pick.tech = e.target.value; renderPicker(); });
+      renderPicker();
+    }
+
+    /* ============ Запись ============ */
+    const dlg = $('#booking');
+    const form = $('#booking-form');
+    const resultBox = $('#booking-result');
+    const TIMES = ['Утро', 'День', 'Вечер', 'Любое'];
+
+    function fillSelect() {
+      const sel = $('#f-service');
+      GROUPS.forEach(g => {
+        const og = document.createElement('optgroup');
+        og.label = g.title;
+        g.items.forEach(i => {
+          const o = document.createElement('option');
+          o.value = i.id;
+          o.textContent = `${labelOf(i)} — ${fmt(i.price)}`;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+      $('#time-chips').innerHTML = TIMES.map((t, idx) => `
+        <label class="chip"><input type="radio" name="time" value="${t}" ${idx === TIMES.length - 1 ? 'checked' : ''}><span>${t}</span></label>`).join('');
+    }
+
+    function openBooking(opts = {}) {
+      form.hidden = false;
+      resultBox.hidden = true;
+
+      const today = new Date();
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      const dateEl = $('#f-date');
+      dateEl.min = localISO(today);
+      if (!dateEl.value || dateEl.value < dateEl.min) dateEl.value = localISO(tomorrow);
+
+      if (opts.service && SERVICES.has(opts.service)) $('#f-service').value = opts.service;
+      if (opts.master) $('#f-master').value = opts.master;
+      $('#f-comment').value = opts.comment || '';
+
+      if (!dlg.open) dlg.showModal();
+      document.body.classList.add('lock');
+    }
+
+    // Телефон: проверяем, что введено не меньше 10 цифр
+    $('#f-phone').addEventListener('input', e => {
+      const digits = e.target.value.replace(/\D/g, '');
+      e.target.setCustomValidity(digits.length >= 10 ? '' : 'Введите номер телефона полностью');
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const phoneEl = $('#f-phone');
+      phoneEl.dispatchEvent(new Event('input'));
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      const fd = new FormData(form);
+      const svc = SERVICES.get(fd.get('service'));
+      const [y, m, d] = String(fd.get('date')).split('-');
+      const comment = String(fd.get('comment') || '').trim();
+      const text = [
+        'Здравствуйте! Хочу записаться в студию «Лепота».',
+        `Услуга: ${labelOf(svc)} (${fmt(svc.price)})`,
+        `Мастер: ${fd.get('master')}`,
+        `Дата: ${d}.${m}.${y}`,
+        `Время: ${fd.get('time')}`,
+        `Имя: ${String(fd.get('name')).trim()}`,
+        `Телефон: ${String(fd.get('phone')).trim()}`,
+        comment ? `Пожелания: ${comment}` : ''
+      ].filter(Boolean).join('\n');
+
+      $('#result-text').textContent = text;
+
+      const actions = $('#result-actions');
+      actions.textContent = '';
+      const enc = encodeURIComponent(text);
+      const links = [];
+      if (CONFIG.telegram) links.push({ href: `https://t.me/${encodeURIComponent(CONFIG.telegram)}?text=${enc}`, label: 'Отправить в Telegram', ext: true });
+      if (CONFIG.whatsapp) links.push({ href: `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}?text=${enc}`, label: 'Отправить в WhatsApp', ext: true });
+      if (CONFIG.phone) links.push({ href: `tel:${CONFIG.phone}`, label: 'Позвонить в студию' });
+      if (!links.length) console.warn('Лепота: в CONFIG не указаны контакты студии — заявку можно только скопировать.');
+
+      links.forEach((l, idx) => {
+        const a = document.createElement('a');
+        a.className = 'btn ' + (idx === 0 ? 'btn-primary' : 'btn-ghost-dark');
+        a.href = l.href;
+        a.textContent = l.label;
+        if (l.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        actions.appendChild(a);
+      });
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'btn ' + (links.length ? 'btn-ghost-dark' : 'btn-primary');
+      copy.textContent = 'Скопировать заявку';
+      copy.addEventListener('click', async () => toast((await copyText(text)) ? 'Заявка скопирована' : 'Не удалось скопировать'));
+      actions.appendChild(copy);
+
+      $('#result-lead').textContent = links.length
+        ? 'Отправьте заявку администратору — он подтвердит дату и время.'
+        : 'Скопируйте заявку и отправьте её администратору студии — он подтвердит дату и время.';
+
+      form.hidden = true;
+      resultBox.hidden = false;
+      $('#result-title').focus();
+    });
+
+    /* ============ Лайтбокс ============ */
+    const lb = $('#lightbox');
+    function openLightbox(btn) {
+      const img = $('img', btn);
+      if (!img || img.hidden) return;
+      $('#lb-img').src = img.currentSrc || img.src;
+      $('#lb-img').alt = img.alt;
+      $('#lb-cap').textContent = btn.dataset.cap || img.alt;
+      lb.showModal();
+      document.body.classList.add('lock');
+    }
+
+    /* ============ Общие обработчики ============ */
+    [dlg, lb].forEach(d => {
+      d.addEventListener('click', e => { if (e.target === d) d.close(); });   // клик по подложке
+      d.addEventListener('close', () => document.body.classList.remove('lock'));
+    });
+
+    document.addEventListener('click', async e => {
+      const t = e.target;
+      const closeBtn = t.closest('[data-close]');
+      if (closeBtn) { closeBtn.closest('dialog').close(); return; }
+
+      const book = t.closest('[data-book]');
+      if (book) { openBooking({ service: book.dataset.service }); return; }
+
+      const pr = t.closest('[data-open-price]');
+      if (pr) { e.preventDefault(); openPrice(); return; }
+
+      const lbBtn = t.closest('[data-lightbox]');
+      if (lbBtn) { openLightbox(lbBtn); return; }
+
+      if (t.closest('[data-copy-address]')) {
+        toast((await copyText(ADDRESS)) ? 'Адрес скопирован' : 'Не удалось скопировать адрес');
+      }
+    });
+
+    $('#to-top').addEventListener('click', () => window.scrollTo({ top: 0 }));
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        $('#to-top').classList.toggle('show', window.scrollY > 600);
+        ticking = false;
+      });
+    }, { passive: true });
+
+    /* ============ Фото: запасной вариант, если файла нет ============ */
+    function markBroken(img) { img.hidden = true; }
+    document.addEventListener('error', e => { if (e.target.tagName === 'IMG') markBroken(e.target); }, true);
+    $$('img').forEach(img => { if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) markBroken(img); });
+
+    /* ============ Старт ============ */
+    renderPrice();
+    fillSelect();
+    initPicker();
+    if (location.hash === '#price') setOpen($('#price-acc'), true);
+  })();
+  </script>
+</body>
+</html>
